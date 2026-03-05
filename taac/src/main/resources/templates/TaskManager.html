@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager</title>
+</head>
+<body>
+    <form action="/tasks/add" method="post">
+        <label for="taskName">Task Name:</label>
+        <input type="text" id="taskName" name="taskName">
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h2>Tasks:</h2>
+    
+    <!-- Each task gets its own form -->
+    <div th:each="task : ${tasks}" style="margin: 10px 0; padding: 10px; border: 1px solid #ccc;">
+        <form action="/tasks/update" method="post">
+            <!-- Hidden field to identify which task -->
+            <input type="hidden" name="taskId" th:value="${task.id}">
+            
+            <!-- Task name display and edit box -->
+            <label>Task Name:</label>
+            <input type="text" name="taskName" th:value="${task.name}" style="margin: 5px;">
+            
+            <!-- Additional input boxes -->
+            <label>Time (hours):</label>
+            <input type="number" name="time" th:value="${task.time}" placeholder="Enter time" style="margin: 5px;">
+            
+            <label>Urgency:</label>
+            <input type="text" name="urgency" th:value="${task.urgency}" placeholder="High/Medium/Low" style="margin: 5px;">
+            
+            <!-- Update button -->
+            <button type="submit">Update Task</button>
+        </form>
+    </div>
+
+</body>
+</html>
