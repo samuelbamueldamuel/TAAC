@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Calendar</title>
+    <link rel="stylesheet" th:href="@{/css/CalStyle.css}">
+</head>
+<body onload="defaultCalendar()">
+    <label for="month">Select Month:</label>
+    <select id="month" onchange="clearCalendar(); generateCalendar(this.value)">
+        <option value="0">January</option>
+        <option value="1">February</option>
+        <option value="2">March</option>
+        <option value="3">April</option>
+        <option value="4">May</option>
+        <option value="5">June</option>
+        <option value="6">July</option>
+        <option value="7">August</option>
+        <option value="8">September</option>
+        <option value="9">October</option>
+        <option value="10">November</option>
+        <option value="11">December</option>
+    </select>
+    <div id="monthName"><h1></h1></div>
+    <div id="calendar">
+        
+        
+            <div class="dayTitleSquare">Monday</div>
+            <div class="dayTitleSquare">Tuesday</div>
+            <div class="dayTitleSquare">Wednesday</div>
+            <div class="dayTitleSquare">Thursday</div>
+            <div class="dayTitleSquare">Friday</div>
+            <div class="dayTitleSquare">Saturday</div>
+            <div class="dayTitleSquare">Sunday</div>
+        
+        
+    </div>
+    <!-- <script>
+        defaultCalendar();
+    </script> -->
+    <script th:src="@{/js/cal.js}"></script>
+</body>
+</html>

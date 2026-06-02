@@ -1,0 +1,20 @@
+#calendar {
+    display: grid;                          /* makes children arrange in a grid */
+    grid-template-columns: repeat(7, 1fr);  /* 7 equal columns for 7 days of the week */
+    gap: 5px;                               /* spacing between squares */
+}
+.daySquare {
+    border: 1px solid #ccc;
+    padding: 20px;
+    text-align: center;
+}
+.dayTitleSquare {
+    border: 1px solid #ccc;
+    padding: 20px;
+    text-align: center;
+}
+.emptyDaySquare {
+    border: 1px solid #ccc;
+    padding: 20px;
+    text-align: center;
+}

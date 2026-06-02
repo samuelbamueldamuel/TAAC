@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Task Manager</title>
+    <link rel="stylesheet" th:href="@{../static/css/task.css}">
 </head>
 <body>
     <form action="/tasks/add" method="post">
@@ -11,7 +12,7 @@
         <button type="submit">Add Task</button>
     </form>
 
-    <h2>Tasks:</h2>
+    <h2>Enter Tasks:</h2>
     
     <!-- Each task gets its own form -->
     <div th:each="task : ${tasks}" style="margin: 10px 0; padding: 10px; border: 1px solid #ccc;">
@@ -21,7 +22,7 @@
             
             <!-- Task name display and edit box -->
             <label>Task Name:</label>
-            <input type="text" name="taskName" th:value="${task.name}" style="margin: 5px;">
+            <input class="input-box" type="text" name="taskName" th:value="${task.name}" style="margin: 5px;">
             
             <!-- Additional input boxes -->
             <label>Time (hours):</label>
@@ -33,6 +34,17 @@
             <!-- Update button -->
             <button type="submit">Update Task</button>
         </form>
+    </div>
+
+    <div>
+        <h2>Task List:</h2>
+        <ul>
+            <li th:each="task : ${tasks}">
+                <span th:text="${task.name}">Task Name</span> - 
+                <span th:text="${task.time}">Time</span> hours - 
+                <span th:text="${task.urgency}">Urgency</span>
+            </li>
+        </ul>
     </div>
 
 </body>

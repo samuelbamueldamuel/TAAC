@@ -23,12 +23,20 @@ public class TaskController {
 
     
 
+    
     @GetMapping
     public String tasks(Model model) {
         List<Task> allTasks = taskRepository.findAll();
-        model.addAttribute("tasks", allTasks);
-        return "TaskManager";
-
+        List<Task> urgentTasks = taskRepository.findByUrgency("high");
+        List<Task> midTasks = taskRepository.findByUrgency("medium");
+        List<Task> lowTasks = taskRepository.findByUrgency("low");
+        
+        model.addAttribute("allTasks", allTasks);
+        model.addAttribute("urgentTasks", urgentTasks);
+        model.addAttribute("midTasks", midTasks);
+        model.addAttribute("lowTasks", lowTasks);
+        
+        return "task";
     }
     @PostMapping("/add")
     public String addTask(@RequestParam("taskName") String taskName) {
